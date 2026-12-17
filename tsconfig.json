@@ -9,6 +9,7 @@
     }
   ],
   "compilerOptions": {
-    "lib": ["ES2023","DOM"]
+    "lib": ["ES2023","DOM"],
+    "resolveJsonModule": true // used for display of version number
   }
 }

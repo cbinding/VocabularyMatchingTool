@@ -12,7 +12,7 @@ import "@/styles/usw-vmt.css";
 const DEFAULT_LOCALE = "en";
 
 const i18n = createI18n({
-  locale: localStorage.getItem("locale") || DEFAULT_LOCALE,
+  locale: localStorage?.getItem("locale") || DEFAULT_LOCALE,
   fallbackLocale: DEFAULT_LOCALE,
   messages: i18n_messages,  
   globalInjection: true,

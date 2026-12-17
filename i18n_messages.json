@@ -1,38 +1,39 @@
 {
-    "de": {
-        "app-title-text": "Werkzeug zum passenden Vokabular",
-        "app-author-text": "Universität von Südwales",
-        "app-project-text": "ARIADNEplus ist ein von der Europäischen Kommission finanziertes Projekt 'Horizont 2020' (Finanzhilfevereinbarung Nr. 823914)",
-        "btn-import-json-text": "Importieren Sie JSON",
-        "btn-import-json-title": "Daten aus JSON-Datei importieren",
-        "btn-export-json-text": "JSON exportieren",
-        "btn-export-json-title": "Daten in JSON-Datei exportieren",
-        "btn-export-csv-text": "CSV exportieren",
-        "btn-export-csv-title": "Daten in CSV-Datei exportieren",
-        "btn-export-pdf-text": "PDF exportieren",
-        "btn-export-pdf-title": "Daten in eine PDF-Datei exportieren",
-        "btn-export-rdf-text": "Exportieren Sie RDF",
-        "btn-export-rdf-title": "Daten in eine RDF-Datei exportieren",
-        "btn-undo-action-text": "Rückgängig machen",
-        "btn-undo-action-title": "Letzte Aktion rückgängig machen",
-        "btn-redo-action-text": "Wiederholen",
-        "btn-redo-action-title": "Letzte Aktion wiederholen",
-        "btn-add-new-row-text": "Neue Zeile hinzufügen",
-        "btn-add-new-row-title": "Fügen Sie der Tabelle eine neue Zeile hinzu",
-        "btn-clear-all-text": "Zeilen löschen",
-        "btn-clear-all-title": "Alle Zeilen aus der Tabelle löschen",
-        "btn-clear-all-confirm": "Klar den Tisch - bist du sicher?",
-        "btn-show-help-text": "die Hilfe anzeigen",
-        "btn-show-help-title": "Hilfe für die Anwendung anzeigen",
-        "language": "Sprache",
-        "skos-exact-match": "Genaue Übereinstimmung",
-        "skos-close-match": "Spiel schließen",
-        "skos-broad-match": "Breites Spiel",
-        "skos-narrow-match": "Schmale Übereinstimmung",
-        "skos-related-match": "Verwandte Übereinstimmung",
-        "table-placeholder": "Keine Daten",
-        "table-row-count-label": "reihen",
-        "table-delete-row-confirm": "Löschen Sie die ausgewählte Zeile. Sind Sie sicher?"
+        "de": {
+                "app-title-text": "Werkzeug zum passenden Vokabular",
+                "app-author-text": "Universität von Südwales",
+                "app-project-text": "ARIADNEplus ist ein von der Europäischen Kommission finanziertes Projekt 'Horizont 2020' (Finanzhilfevereinbarung Nr. 823914)",
+                "btn-import-json-text": "Importieren Sie JSON",
+                "btn-import-json-title": "Daten aus JSON-Datei importieren",
+                "btn-export-json-text": "JSON exportieren",
+                "btn-export-json-title": "Daten in JSON-Datei exportieren",
+                "btn-export-csv-text": "CSV exportieren",
+                "btn-export-csv-title": "Daten in CSV-Datei exportieren",
+                "btn-export-pdf-text": "PDF exportieren",
+                "btn-export-pdf-title": "Daten in eine PDF-Datei exportieren",
+                "btn-export-rdf-text": "Exportieren Sie RDF",
+                "btn-export-rdf-title": "Daten in eine RDF-Datei exportieren",
+                "btn-undo-action-text": "Rückgängig machen",
+                "btn-undo-action-title": "Letzte Aktion rückgängig machen",
+                "btn-redo-action-text": "Wiederholen",
+                "btn-redo-action-title": "Letzte Aktion wiederholen",
+                "btn-add-new-row-text": "Neue Zeile hinzufügen",
+                "btn-add-new-row-title": "Fügen Sie der Tabelle eine neue Zeile hinzu",
+                "btn-clear-all-text": "Zeilen löschen",
+                "btn-clear-all-title": "Alle Zeilen aus der Tabelle löschen",
+                "btn-clear-all-confirm": "Klar den Tisch - bist du sicher?",
+                "btn-show-help-text": "die Hilfe anzeigen",
+                "btn-show-help-title": "Hilfe für die Anwendung anzeigen",
+                "language": "Sprache",
+                "skos-exact-match": "Genaue Übereinstimmung",
+                "skos-close-match": "Spiel schließen",
+                "skos-broad-match": "Breites Spiel",
+                "skos-narrow-match": "Schmale Übereinstimmung",
+                "skos-related-match": "Verwandte Übereinstimmung",
+                "table-placeholder": "Keine Daten",
+                "table-row-count-label": "reihen",
+                "table-delete-row-confirm": "Löschen Sie die ausgewählte Zeile. Sind Sie sicher?",
+                "version": "version"
         },
         "en": {
                 "app-title-text": "Vocabulary Matching Tool",
@@ -68,14 +69,15 @@
                 "table-row-count-label": "rows",
                 "table-delete-row-confirm": "Delete the selected row - are you sure?",
                 "col-source-concept-text": "Source Concept",
-                "col-source-concept-title": "SOurce Concept",
+                "col-source-concept-title": "Source Concept",
                 "col-source-id": "Source ID",
                 "col-source-label": "Source Label",
                 "col-source-language": "Language",
                 "col-match-type": "Match Type",
                 "col-target-label": "Target Concept",
                 "col-suggest": "Suggest",
-                "col-delete-row": "Delete Row"
+                "col-delete-row": "Delete Row",
+                "version": "version"
         },
         "es": {
                 "app-title-text": "Herramienta para emparejar el vocabulario",
@@ -110,7 +112,8 @@
                 "skos-related-match": "Correspondencia relacionada",
                 "table-placeholder": "Sin datos",
                 "table-row-count-label": "filas",
-                "table-delete-row-confirm": "Eliminar la fila seleccionada, ¿estás seguro?"
+                "table-delete-row-confirm": "Eliminar la fila seleccionada, ¿estás seguro?",
+                "version": "versión"
         },
         "fr": {
                 "app-title-text": "Outil pour faire correspondre le vocabulaire",
@@ -147,7 +150,8 @@
                 "table-row-count-label": "rangées",
                 "table-delete-row-confirm": "Supprimer la ligne sélectionnée, êtes-vous sûr?",
                 "col-source-concept-text": "Concept d&apos;origine",
-                "col-source-concept-title": "Concept d&apos;origine"
+                "col-source-concept-title": "Concept d&apos;origine",
+                "version": "version"
         },
         "it": {
                 "app-title-text": "Strumento per abbinare il vocabolario",
@@ -182,7 +186,8 @@
                 "skos-related-match": "Corrispondenza correlata",
                 "table-placeholder": "Nessun dato",
                 "table-row-count-label": "righe",
-                "table-delete-row-confirm": "Elimina la riga selezionata, sei sicuro?"
+                "table-delete-row-confirm": "Elimina la riga selezionata, sei sicuro?",
+                "version": "versione"
         },
         "nl": {
                 "app-title-text": "Woordenschat matching tool",
@@ -217,6 +222,7 @@
                 "skos-related-match": "Gerelateerde correspondentie",
                 "table-placeholder": "Geen gegevens",
                 "table-row-count-label": "rijen",
-                "table-delete-row-confirm": "Verwijder de geselecteerde rij, weet je het zeker?"
+                "table-delete-row-confirm": "Verwijder de geselecteerde rij, weet je het zeker?",
+                "version": "versie"
         }
 }

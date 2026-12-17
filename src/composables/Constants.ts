@@ -1,4 +1,26 @@
+/*
+=============================================================================
+Package : VocabularyMatchingTool
+Module  : Constants.ts
+Creator : Ceri Binding, University of South Wales / Prifysgol de Cymru
+Contact : ceri.binding@southwales.ac.uk
+Project : ARIADNEplus
+Summary : Constants for consistency and reuse throughout application
+Imports : n/a
+Example :   
+  import { uri_skos } from "@/composables/Constants"
+  console.log(uri_skos.CONCEPT) // "http://www.w3.org/2004/02/skos/core#Concept"
+License : https://github.com/cbinding/VocabularyMatchingTool/blob/master/LICENSE
+=============================================================================
+History :   
+22/09/2026 CFB Split out to separate script
+=============================================================================
+*/
 "use strict"
+
+export interface StringKeyed {
+  [key: string]: string;
+}
 
 // how to display LocaleSelect dropdown options
 export const LocaleDisplay = Object.freeze({
@@ -9,9 +31,11 @@ export const LocaleDisplay = Object.freeze({
 })
 
 
-// usage: console.log(NS.SKOS)
+// usage: 
+// import { ns } from "@/composables/URI"
+// console.log(ns.SKOS) 
 // "http://www.w3.org/2004/02/skos/core#"
-export const NS = Object.freeze({
+export const ns = Object.freeze({
   RDF: "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
   RDFS: "http://www.w3.org/2000/01/rdf-schema#",
   DC: "http://purl.org/dc/elements/1.1/",
@@ -22,50 +46,55 @@ export const NS = Object.freeze({
   XL: "http://www.w3.org/2008/05/skos-xl#", 
   GVP: "http://vocab.getty.edu/ontology#",
   LUC: "http://www.ontotext.com/owlim/lucene#",
-  AAT: "http://vocab.getty.edu/aat/"
+  AAT: "http://vocab.getty.edu/aat/",
+  CRM: "http://www.cidoc-crm.org/cidoc-crm/"
 })
 
 
-// usage: console.log(URI_SKOS.CONCEPT)
+// usage: 
+// import { uri_skos } from "@/composables/URI"
+// console.log(uri_skos.CONCEPT)
 // "http://www.w3.org/2004/02/skos/core#Concept"
-export const URI_SKOS = Object.freeze({
+export const uri_skos = Object.freeze({
   // entities
-  COLLECTABLEPROPERTY: `${NS.SKOS}CollectableProperty`,
-  COLLECTION: `${NS.SKOS}Collection`,
-  CONCEPT: `${NS.SKOS}Concept`,
-  CONCEPTSCHEME: `${NS.SKOS}ConceptScheme`,
-  ORDEREDCOLLECTION: `${NS.SKOS}OrderedCollection`,
+  COLLECTABLEPROPERTY: `${ns.SKOS}CollectableProperty`,
+  COLLECTION: `${ns.SKOS}Collection`,
+  CONCEPT: `${ns.SKOS}Concept`,
+  CONCEPTSCHEME: `${ns.SKOS}ConceptScheme`,
+  ORDEREDCOLLECTION: `${ns.SKOS}OrderedCollection`,
   // properties
-  ALTLABEL: `${NS.SKOS}altLabel`,
-  ALTSYMBOL: `${NS.SKOS}altSymbol`,
-  BROADER: `${NS.SKOS}broader`,
-  CHANGENOTE: `${NS.SKOS}changeNote`,
-  DEFINITION: `${NS.SKOS}definition`,
-  EDITORIALNOTE: `${NS.SKOS}editorialNote`,
-  EXAMPLE: `${NS.SKOS}example`,
-  HASTOPCONCEPT: `${NS.SKOS}hasTopConcept`,
-  HIDDENLABEL: `${NS.SKOS}hiddenLabel`,
-  HISTORYNOTE: `${NS.SKOS}historyNote`,
-  INSCHEME: `${NS.SKOS}inScheme`,
-  ISPRIMARYSUBJECTOF: `${NS.SKOS}isPrimarySubjectOf`,
-  ISSUBJECTOF: `${NS.SKOS}isSubjectOf`,
-  MEMBER: `${NS.SKOS}member`,
-  MEMBERLIST: `${NS.SKOS}memberList`,
-  NARROWER: `${NS.SKOS}narrower`,
-  NOTE: `${NS.SKOS}note`,
-  PREFLABEL: `${NS.SKOS}prefLabel`,
-  PREFSYMBOL: `${NS.SKOS}prefSymbol`,
-  PRIMARYSUBJECT: `${NS.SKOS}primarySubject`,
-  RELATED: `${NS.SKOS}related`,
-  SCOPENOTE: `${NS.SKOS}scopeNote`,
-  SEMANTICRELATION: `${NS.SKOS}semanticRelation`,
-  SUBJECT: `${NS.SKOS}subject`,
-  SUBJECTINDICATOR: `${NS.SKOS}subjectIndicator`,
-  SYMBOL: `${NS.SKOS}symbol`,
+  ALTLABEL: `${ns.SKOS}altLabel`,
+  ALTSYMBOL: `${ns.SKOS}altSymbol`,
+  BROADER: `${ns.SKOS}broader`,
+  CHANGENOTE: `${ns.SKOS}changeNote`,
+  DEFINITION: `${ns.SKOS}definition`,
+  EDITORIALNOTE: `${ns.SKOS}editorialNote`,
+  EXAMPLE: `${ns.SKOS}example`,
+  HASTOPCONCEPT: `${ns.SKOS}hasTopConcept`,
+  HIDDENLABEL: `${ns.SKOS}hiddenLabel`,
+  HISTORYNOTE: `${ns.SKOS}historyNote`,
+  INSCHEME: `${ns.SKOS}inScheme`,
+  ISPRIMARYSUBJECTOF: `${ns.SKOS}isPrimarySubjectOf`,
+  ISSUBJECTOF: `${ns.SKOS}isSubjectOf`,
+  MEMBER: `${ns.SKOS}member`,
+  MEMBERLIST: `${ns.SKOS}memberList`,
+  NARROWER: `${ns.SKOS}narrower`,
+  NOTE: `${ns.SKOS}note`,
+  PREFLABEL: `${ns.SKOS}prefLabel`,
+  PREFSYMBOL: `${ns.SKOS}prefSymbol`,
+  PRIMARYSUBJECT: `${ns.SKOS}primarySubject`,
+  RELATED: `${ns.SKOS}related`,
+  SCOPENOTE: `${ns.SKOS}scopeNote`,
+  SEMANTICRELATION: `${ns.SKOS}semanticRelation`,
+  SUBJECT: `${ns.SKOS}subject`,
+  SUBJECTINDICATOR: `${ns.SKOS}subjectIndicator`,
+  SYMBOL: `${ns.SKOS}symbol`,
   // mapping properties
-  BROADMATCH: `${NS.SKOS}broadMatch`,
-  CLOSEMATCH: `${NS.SKOS}closeMatch`,
-  EXACTMATCH: `${NS.SKOS}exactMatch`,
-  NARROWMATCH: `${NS.SKOS}narrowMatch`,
-  RELATEDMATCH: `${NS.SKOS}relatedMatch`,
+  BROADMATCH: `${ns.SKOS}broadMatch`,
+  CLOSEMATCH: `${ns.SKOS}closeMatch`,
+  EXACTMATCH: `${ns.SKOS}exactMatch`,
+  NARROWMATCH: `${ns.SKOS}narrowMatch`,
+  RELATEDMATCH: `${ns.SKOS}relatedMatch`,
 })
+
+

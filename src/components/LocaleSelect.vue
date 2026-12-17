@@ -50,7 +50,7 @@ const languageSubset = computed(() => {
     
 
   return (languages || [])
-    .filter((item) => subs.length === 0 || subs.includes(String(item["id"] || "").toLowerCase()))
+    .filter((item) => subs?.length === 0 || subs.includes(String(item["id"] || "").toLowerCase()))
     .map((item) => {
       return { id: item["id"], label: getDisplayLabel(item, props.display) }
     })
@@ -86,7 +86,7 @@ const getDisplayLabel = (item: any, displayType: string) => {
 // persist current locale selection if changed
 watch(locale, (newValue) => {
   try {
-    localStorage.setItem("locale", newValue)
+    localStorage?.setItem("locale", newValue)
   } catch(e) {
     console.error("Local storage access denied:", e)
   }

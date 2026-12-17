@@ -1,21 +1,30 @@
 ﻿<template>
 	<div class='usw-aat-concept-details' :style='styles'>
+		<Transition name="fader">
+			<div v-if="loading" class="loader">
+				<i class="spinner fas fa-spinner" style='font-size:36px;color:black'/>
+				<div>loading</div>
+			</div>
+		</Transition>
+		<div v-if="conceptURI !=''">See&nbsp;<a target='aat' :href='conceptURI'>{{ conceptURI }}</a></div>
 		<span v-if='currentItem.prefLabel !== ""'>
-			<i class="fas fa-tag"></i>&nbsp;<strong>{{ currentItem.prefLabel }}</strong> (see <a target='aat' :href='conceptURI'>{{ conceptURI }}</a>)
-		</span>
-		<AatConceptRelations :conceptURI='conceptURI' @conceptSelected='conceptSelected'></AatConceptRelations>
-		<div v-if='currentItem.scopeNote !== ""'><strong>Note:</strong>&nbsp;<em>{{ currentItem.scopeNote }}</em></div>	
-		<div v-if='currentItem.parentString !== ""'><strong>Hierarchy:</strong>&nbsp;<em>{{ currentItem.parentString }}</em></div>
-		<AatConceptLabels :conceptURI='conceptURI'></AatConceptLabels>
-	</div>
+			<i class="fas fa-tag"></i>&nbsp;<strong>{{ currentItem.prefLabel }}</strong> 
+			<span v-if="currentItem.altLabels.length > 0">&nbsp;[{{ currentItem.altLabels.join("; ") }}]</span>
+			
+		</span>		
+		<!--<AatConceptRelations :conceptURI='conceptURI' @conceptSelected='conceptSelected'></AatConceptRelations>-->
+		<div v-if='currentItem.scopeNote !== ""'><em>{{ currentItem.scopeNote }}</em></div>	
+		<div v-if='currentItem.parentString !== ""'><strong>Broader:</strong>&nbsp;<em>{{ currentItem.parentString }}</em></div>
+		<!--<AatConceptLabels :conceptURI='conceptURI'></AatConceptLabels>-->			
+	</div>	
 </template>
 
 <script setup lang="ts">
-	import { ref, toRefs, watch, onMounted, onBeforeUnmount } from "vue"
-	import { getConceptDetails } from "@/composables/useVmtAPI"
-	//import AatConceptHierarchy from "@/components/AatConceptHierarchy.vue"
-	import AatConceptLabels from "@/components/AatConceptLabels.vue"
-	import AatConceptRelations from "@/components/AatConceptRelations.vue"
+	import { ref, watch } from "vue"
+	import { getAatConcept, type AatConceptDetails } from "@/composables/aatConcept"
+	// import AatConceptHierarchy from "@/components/AatConceptHierarchy.vue"
+	// import AatConceptLabels from "@/components/AatConceptLabels.vue"
+	// import AatConceptRelations from "@/old/AatConceptRelations.vue"
 	
 	const props = defineProps({
         conceptURI: {
@@ -24,26 +33,19 @@
 		}
     })
 
-	const emit = defineEmits(['conceptSelected'])
-	
-	type resultItem = {
-		identifier: string,
-		prefLabel: string,
-		scopeNote: string,
-		parentString: string
-	}
+	const loading = ref<boolean>(false)
 
-	const emptyItem: resultItem = {
+	const emit = defineEmits(['conceptSelected'])
+		
+	const emptyItem: AatConceptDetails = Object.freeze({
 		identifier: "",
 		prefLabel: "",
+		altLabels: [],
 		scopeNote: "",
 		parentString: ""
-	}
+	})
 
 	const currentItem = ref({ ...emptyItem })
-
-	let cache = new Map()
-	const CACHENAME = 'aatconceptdetails'
 	
     const styles = {
         width: 		'100%',
@@ -54,27 +56,7 @@
         cursor: 	'pointer',	
         overflow: 	'scroll'
     }
-
-	
-	onMounted(() => {
-		// get cached data from previous sessions
-		if (localStorage.getItem(CACHENAME)) {
-			try {
-				cache = new Map(JSON.parse(localStorage.getItem(CACHENAME) || '{}'));
-			} catch(e) {
-				localStorage.removeItem(CACHENAME);
-			}
-		}
-	
-	})
-
-
-	onBeforeUnmount(() => {
-		// save cached data for future sessions
-		const parsed = JSON.stringify(Array.from(cache.entries()));
-		localStorage.setItem(CACHENAME, parsed);
-	})
-	
+		
 
 	watch(() => props.conceptURI, (newValue) => {
 		//console.log(`AatConceptDetails.vue: watch: conceptURI changed to '${newValue}'`)
@@ -85,43 +67,55 @@
 	const conceptSelected = (evt: any) => {
 		emit('conceptSelected', evt)
 	}
-      
-	
+      	
 	const getData = (uri: string) => {
-		const cleanedConceptURI = uri.trim()
-        if(cleanedConceptURI !== "") { 
-			//console.log(`AatConceptDetails.vue: getData: '${ cleanedConceptURI }`)
-			// get from cache if already present
-			if(cache.has(cleanedConceptURI)) {
-				currentItem.value = cache.get(cleanedConceptURI) || { ...emptyItem };
+		loading.value = true
+		getAatConcept(uri, { 
+			success: (data: AatConceptDetails) => { 
+				currentItem.value = { ...data }	
+			},
+			error: (msg: string) => { 
+				currentItem.value = { ...emptyItem } 
+				loading.value = false
+			},					
+			complete: (msg: string) => { 
+				loading.value = false 
 			}
-			else {
-				// get from server and store in cache for next time
-				//console.log(`AatConceptDetails.vue: getData: '${cleanedConceptURI}'`)
-					
-				getConceptDetails(cleanedConceptURI, { 
-					success: function(data: Array<resultItem>) { 
-						//console.log(`AatConceptDetails.vue: getData: getConceptDetails: ${JSON.stringify(data)}`)
-						if(data.length > 0) {
-							currentItem.value = {
-								identifier: (data[0]?.identifier || "").trim(),
-								prefLabel: (data[0]?.prefLabel || "").trim(),
-								scopeNote: (data[0]?.scopeNote || "").trim(),
-								parentString: (data[0]?.parentString || "").trim()
-							}
-							cache.set(cleanedConceptURI, currentItem.value)														
-						}
-					},
-					error: function(msg: string) {
-						//console.log(`AatConceptDetails.vue: getData: '${cleanedConceptURI}' - Error: ${msg}`)
-						currentItem.value = { ...emptyItem };
-					},
-					complete: function(msg: string) {
-						//console.log(`AatConceptDetails.vue: getData: '${cleanedConceptURI}' - Complete: ${msg}`)
-					}
-				})
-			}		
-        }
+		})	
     }
 	
 </script>
+
+<style scoped>
+.loader {	
+	position: relative;
+	left: 0;
+	top: 0;
+	width: 		100%;
+	height: 	100%;
+	background: gray;
+	opacity: 	0.5;
+	text-align: center;
+	vertical-align: middle;
+	padding: 	-5px;
+    margin: 	0;
+	border:		0;
+}
+
+.spinner {
+	position: relative;
+	top: 40%;
+	margin:auto;
+}
+
+.fader-enter-active,
+.fader-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.fader-enter-from,
+.fader-leave-to {
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+</style>

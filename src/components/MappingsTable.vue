@@ -10,7 +10,7 @@
     import dayjs from "dayjs"
     import emitter from "@/composables/useEventBus"
     import i18n_mappingsTable from "@/../i18n_mappingsTable.json"
-    import { URI_SKOS } from "@/composables/Constants"
+    import { ns, uri_skos, type StringKeyed } from "@/composables/Constants"
 
     
     const { t, locale } = useI18n()
@@ -39,14 +39,15 @@
     ))      
     
     
-    const matchTypes = ref({
+    //const matchTypes: { [key: string]: string } = {
+    const matchTypes: StringKeyed = {
         "": "[not defined]",
-        [URI_SKOS.EXACTMATCH]: t("skos-exact-match"),
-        [URI_SKOS.CLOSEMATCH]: t("skos-close-match"),
-        [URI_SKOS.BROADMATCH]: t("skos-broad-match"),
-        [URI_SKOS.NARROWMATCH]: t("skos-narrow-match"),
-        [URI_SKOS.RELATEDMATCH]: t("skos-related-match") 
-    })
+        [String(uri_skos.EXACTMATCH)]: t("skos-exact-match"),
+        [String(uri_skos.CLOSEMATCH)]: t("skos-close-match"),
+        [String(uri_skos.BROADMATCH)]: t("skos-broad-match"),
+        [String(uri_skos.NARROWMATCH)]: t("skos-narrow-match"),
+        [String(uri_skos.RELATEDMATCH)]: t("skos-related-match")
+    }
 
     // custom mutator to remove any surrounding single or double quotes from text values
     const unquoteMutator = (value: string) => (value || "").replaceAll(/^["']|["']$/gu, "")
@@ -60,11 +61,13 @@
         const value = cell.getValue()
         const uri = typeof value === "string" ? value : String(value ?? "")
 
-        const aliases = [
-            { ns: "skos", namespace: "http://www.w3.org/2004/02/skos/core#" },
-            { ns: "aat", namespace: "http://vocab.getty.edu/aat/" }
+        type NamespaceAlias = { ns: string, namespace: string }
+        const aliases: Array<NamespaceAlias> = [
+            { ns: "skos", namespace: ns.SKOS || "skos" },
+            { ns: "aat", namespace: ns.AAT || "aat" }
         ]
 
+        
         let html = "";
         if (uri) {
             const alias = aliases.find(element => uri.startsWith(element.namespace))
@@ -111,40 +114,33 @@
         const lang: i18n_Language | undefined = (languages || []).find((item: i18n_Language) => item.id === value)        
         if(lang !== undefined) 
             title = lang["label"] ?? lang["labelEN"] ?? lang["id"] ?? ""
-        return `<span title='${ title }'><i class='fas fa-language'></i>&nbsp;${ value }</span>` 
-
-        //if (Object.hasOwn(languages, value)) {
-            //title = languages[value as keyof typeof languages]  
-            //title = languages.fir
-            //return `<span title='${ title }'><i class='fas fa-language'></i>&nbsp;${ value }</span>`     
-        //}
-        //return ""
+        return `<span title='${ title }'><i class='fas fa-language'></i>&nbsp;${ value }</span>`         
     }
 
     const matchTypeFormatter = (cell: CellComponent) => {
-        const value = cell?.getValue()?.toString()?.trim() || ""
+        const value: string = cell?.getValue()?.toString()?.trim() || ""
 
         let cssClass = ""
         let i18Index = ""
 
         switch(value) {
-			case URI_SKOS.EXACTMATCH: 
+			case uri_skos.EXACTMATCH: 
 				cssClass="fas fa-equals"
                 i18Index = "skos-exact-match"
                 break
-            case URI_SKOS.CLOSEMATCH: 
+            case uri_skos.CLOSEMATCH: 
                 cssClass = "fas fa-wave-square"
                 i18Index = "skos-close-match"
                 break
-            case URI_SKOS.BROADMATCH: 
+            case uri_skos.BROADMATCH: 
                 cssClass="far fa-hand-point-up"
                 i18Index = "skos-broad-match"
                 break
-            case URI_SKOS.NARROWMATCH: 
+            case uri_skos.NARROWMATCH: 
                 cssClass="far fa-hand-point-down"
                 i18Index = "skos-narrow-match"
                 break
-            case  URI_SKOS.RELATEDMATCH: 
+            case uri_skos.RELATEDMATCH: 
                 cssClass="far fa-hand-point-right"
                 i18Index = "skos-related-match"
                 break
@@ -169,7 +165,7 @@
         const editor = document.createElement("select")
         editor.setAttribute("name", "matchTypes")
         
-        for (const [key, value] of Object.entries(matchTypes.value)) {
+        for (const [key, value] of Object.entries(matchTypes)) {
             const option = document.createElement("option")
             option.setAttribute("value", key)
             option.innerHTML = value
@@ -236,20 +232,15 @@
     // ensure localStorage data item exists before we use it..
     const tabulatorData = ref([])
     const CACHENAME = "tabulatordata"
-    const local = localStorage.getItem(CACHENAME)
+    const local = localStorage?.getItem(CACHENAME)
     
     try {
         tabulatorData.value = JSON.parse(local || "[]")
     } 
     catch(e) {
         tabulatorData.value = []
-        localStorage.removeItem(CACHENAME)
+        localStorage?.removeItem(CACHENAME)
     }
-
-    
-
-    
-
         
     onMounted(() => {    
 
@@ -426,20 +417,20 @@
 
     
     table.on("dataLoaded", function (data: any[]) {        
-        localStorage.tabulatordata = JSON.stringify(data);
+        localStorage?.setItem("tabulatordata", JSON.stringify(data))
         // update the table row count
         const el = document.getElementById('table-row-count')
         if(el)
-            el.textContent = data.length.toString()
+            el.textContent = data?.length?.toString()
     })
 
 
     table.on("dataChanged", function (data: any[]) {
-        localStorage.tabulatordata = JSON.stringify(data);
+        localStorage?.setItem("tabulatordata", JSON.stringify(data))
         // update the table row count
         const el = document.getElementById('table-row-count')
         if(el)
-            el.textContent = data.length.toString()
+            el.textContent = data?.length?.toString()
         //updateTableRowCount()
     })
 
@@ -477,7 +468,7 @@
                 sourceURI: "",
                 sourceLabel: "",
                 sourceLabelLanguage: "en",
-                matchURI: URI_SKOS.CLOSEMATCH,
+                matchURI: uri_skos.CLOSEMATCH,
                 targetURI: "",
                 targetLabel: "",
                 created: timestamp,
@@ -545,7 +536,7 @@
             var result = confirm(t("btn-clear-all-confirm"))
             if (result) {
                 table.clearData()
-                localStorage.tabulatordata = JSON.stringify([])
+                localStorage?.setItem("tabulatordata", '[]')
                 // update the table row count
                 const el = document.getElementById('table-row-count')
                 if(el)

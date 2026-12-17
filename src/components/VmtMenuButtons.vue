@@ -44,7 +44,7 @@
 
         <button 
             id="btn-add-new-row" 
-            class='button button-primary' 
+            class='button button-primary g' 
             :lang="locale" 
             :disabled="disabled"
             :title="`${t('btn-add-new-row-title')}`"
@@ -60,7 +60,7 @@
         <button id="btn-redo-action" class='button-primary' :title="`${t('btn-redo-action-title')}`">
              <i class="fas fa-redo"></i>&nbsp;<span>{{ $t("btn-redo-action-text") }}</span>
         </button>-->
-
+        
         <button 
             id="btn-clear-all" 
             class='button button-primary' 
@@ -70,21 +70,24 @@
             :alt="`${t('btn-clear-all-title')}`"
             @click="menuItemSelected">
             <i class="fas fa-trash-alt"></i>&nbsp;<span>{{ $t("btn-clear-all-text") }}</span>
-         </button>        
+         </button> 
+         <!--<div id="btn-clear-cache" @click="clearCache">(.)</div>   -->        
+         
     </div>
 </template>
 
 <script setup lang="ts">
     import { useI18n } from "vue-i18n" 
     const { t, locale } = useI18n()
-
+    
     import emitter from "@/composables/useEventBus"
     
     const props = defineProps({
         disabled: { type: Boolean, default: false }
     })
-   
     
+
+
     const menuItemSelected = (e: Event) => {
         //console.log(`clicked ${(e.currentTarget as HTMLElement).id}`)
         switch ((e.currentTarget as HTMLElement)?.id.toLowerCase()) {            
@@ -97,11 +100,13 @@
             case "btn-undo-action": emitter.emit("undoAction", {}); break;
             case "btn-redo-action": emitter.emit("redoAction", {}); break;
             case "btn-clear-all": emitter.emit("clearAll", {}); break;
+            case "btn-clear-cache": emitter.emit("clearCache", {}); break;
             default: break;
         } 
     }
+    
 </script>
 
 <style scoped>
-    .button { margin-right: 4px; }
+    button {  margin-right: 4px; }
 </style>

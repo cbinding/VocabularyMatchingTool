@@ -30,12 +30,12 @@
 <div class="modal-container">
 <div class="modal-body">
 	<AatSearchControl @submit='searchRequested'></AatSearchControl>		
-	<AatSearchResults :searchFor='searchText' :limit='100' @conceptSelected='conceptSelected'></AatSearchResults>
+	<AatSearchResults :searchFor='searchText' :limit='25' @conceptSelected='conceptSelected'></AatSearchResults>
 	<AatConceptDetails :conceptURI='selectedConceptURI' @conceptSelected='conceptSelected'></AatConceptDetails>
 	<div>&nbsp;</div>
     <div class='u-pull-right'>		
 		<button 
-			:class='{ "button-primary": selectedConceptURI.length > 0 }' 
+			:class='{ "button-primary": selectedConceptURI?.length > 0 }' 
 			:disabled='selectedConceptURI == ""'
 			@click='emit("select", { uri: selectedConceptURI, label: selectedConceptLabel })'><i class="fas fa-check-square"></i> Select</button>
 		<button class='button-primary' @click='emit("cancel")'><i class="fas fa-window-close"></i> Cancel</button>		
@@ -45,6 +45,10 @@
 </div><!--modal-wrapper-->
 </div><!--modal-mask-->	
 </template>
+
+<style scoped>
+	button { margin-right: 4px;}
+</style>
 
 
 

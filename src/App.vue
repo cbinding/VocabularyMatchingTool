@@ -4,13 +4,15 @@
         <!--u-max-fullwidth-->
         <section class="row header">
             <div class="two-thirds column">
-                <h3 id="app-title">{{ $t('app-title-text') }}</h3>
+                <h3 id="app-title">{{ $t('app-title-text') }}</h3>                                           
             </div>
             <div class="four u-pull-right">
                 <LocaleSelect 
                     subset="de,en,es,fr,it,nl" 
                     :display="ld.LOCALE_ONLY" />          
                     <!--@change="changeLanguage($event)" />-->   
+                <br/>
+                <small class="u-pull-right" style="color:white; margin-right:15px;">{{ $t('version')}}&nbsp;{{ version }}</small>        
             </div>
         </section>
         <div class="row">
@@ -45,7 +47,7 @@
             <div class="two-thirds">
                 <small>
                     <p>Created by <a id="footer-app-author" target="_blank" href="//research.southwales.ac.uk/">{{ $t("app-author-text") }}</a></p>
-                    <p>This application retrieves some information originating from Getty Art &amp; Architecture Thesaurus (AAT)&reg; which is made available under the <a target="aat" href="//opendatacommons.org/licenses/by/1.0/">ODC Attribution License</a>. See <a target="aat" href="//vocab.getty.edu/">//vocab.getty.edu/</a> for further details.</p>
+                    <p>This application retrieves some information originating from Getty Art &amp; Architecture Thesaurus (AAT) which is made available by Getty under the <a target="aat" href="//creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 License</a>. See <a target="aat" href="//data.getty.edu/vocabularies/docs/">//data.getty.edu/vocabularies/docs/</a> for further details.</p>
                 </small>
             </div>
         </section>
@@ -59,6 +61,7 @@
     import { ref, markRaw, onMounted, onBeforeUnmount } from "vue"
     import { LocaleDisplay as ld } from "@/composables/Constants"
     import { useI18n } from "vue-i18n" 
+    import * as packageJson from "@/../package.json" // for display of version number
     import { useModal } from "@/composables/useModal"
     import emitter from "@/composables/useEventBus"
     import LocaleSelect from "@/components/LocaleSelect.vue"
@@ -68,10 +71,12 @@
     import VmtHelp from "@/components/VmtHelp.vue"
           
     const { t, locale, fallbackLocale } = useI18n()
+    
     const selectedRowIndex = ref(-1)
 
     const modal = useModal()
     
+    const version = packageJson.version
    
     onMounted(() => { 
 
@@ -85,6 +90,7 @@
             locale.value = localStorage?.getItem("locale") || "en" 
         } catch {}
     })
+
 
     onBeforeUnmount(() => {
         // save cached settings for future sessions
@@ -100,7 +106,8 @@
         selectedRowIndex.value = -1;
         modal.hideModal()
     }
-                
+          
+    
     const aatSearchCancel = (evt: any) => {
         selectedRowIndex.value = -1;
         modal.hideModal()
@@ -108,5 +115,3 @@
 
 </script>
 
-
-<
